@@ -52,6 +52,7 @@ class ArticleEditorConfigTest extends TestCase {
 		);
 
 		$this->assertSame('article-content', $options['element-id']);
+		$this->assertSame('/api/article', $options['load-url']);
 		$this->assertSame(['id' => 42, 'lang' => 'fr'], $options['save-data']);
 		$this->assertSame(['id' => 42, 'lang' => 'fr'], $options['load-data']);
 		$this->assertSame('/assets/js/wysiwyg.js', $options['assets']['engine']);

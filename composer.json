@@ -6,7 +6,7 @@
 		"php": ">=8.1",
 		"ext-json": "*",
 		"sy/webcomponent": "^2",
-		"sy/bootstrap": "^2.0",
+		"sy/bootstrap": "^2.0 || ^3.0",
 		"sy/bootstrap-wysiwyg": "^1.11"
 	},
 	"license": "MIT",

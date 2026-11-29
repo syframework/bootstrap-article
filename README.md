@@ -4,58 +4,34 @@
 
 ## Installation
 
-From your sy/project based application directory, run this command:
-
-```bash
-composer install-plugin article
-```
----
-**NOTES**
-
-The install-plugin command will do all these following steps:
-
-### 1. Install package sy/bootstrap-article
+From your `sy/project` application directory:
 
 ```bash
 composer require sy/bootstrap-article
 ```
 
-### 2. Copy database installation file into your sql directory
+The project's `post-update-cmd` hook then runs `@sy install`
+(`sy/project` 8.0.0, `sy/bootstrap` ≥ 2.2),
+which copies the plugin files where they belong and migrates its schema:
 
-Use the database installation script: ```sql/install.sql```
+1. `templates/` — missing files only, so a template the project has edited is never
+   overwritten (here: `protected/templates/…`);
+2. `assets/` — only when the vendor copy is newer (here:
+   `assets/ckeditor/templates/article`, next to the CKEditor installation, discovered
+   through `assets.ckeditor-root`);
+3. `assets/css/app.css` — rebuilt when a plugin `.scss` file is newer than it; Gulp reads
+   `protected/vendor/sy/bootstrap-*/scss/*.scss` directly, so nothing is imported into
+   `app.scss`;
+4. `flyway repair` then `migrate` — on the core schema and on the plugin schema
+   (`flyway_article_history`), straight from the package's `sql/` directory.
 
-### 3. Copy template files
+`composer install-plugin` no longer exists (`sy/project 8.0.0`). On a project older than
+that, run `composer sy install` after the `composer require`.
 
-Copy template files into your project templates directory: ```protected/templates/Application/Page/content```
-
-### 4. Translations
-
-Each Article component embeds its own translator (`lang/bootstrap-article`). The section titles are owned by the `Author`, `Share`, `Side` and `Categories` components, so no page-level translator registration is required.
-
-### 5. Copy SCSS files
-
-Copy the scss file ```scss/_bootstrap-article.scss``` into your project scss directory: ```protected/scss```
-
-Import it in your ```app.scss``` file and rebuild the css file.
-
-### 6. Copy assets files
-
-```bash
-cp -r vendor/sy/bootstrap-article/assets/ckeditor/templates/article <public>/assets/ckeditor/templates/
-```
-
-CKEditor templates are discovered through `assets.ckeditor-root` (by default
-`/assets/ckeditor`), so the `templates/article` directory must sit next to the
-CKEditor installation. The engine itself (`assets/js/wysiwyg.js`) and its
-plugins (`assets/js/plugins`) come from `sy/bootstrap-wysiwyg`: see its README,
-an application without the `sy/project 7.0.0` Composer hooks must copy them
-itself.
-
-### 7. Run composer build
-
-### 8. Run composer db migrate
-
----
+Translations need no registration: each Article component embeds its own translator
+(`lang/bootstrap-article`), and the section titles are owned by the `Author`, `Share`,
+`Side` and `Categories` components. The CKEditor engine itself (`assets/js/wysiwyg.js`,
+`assets/js/plugins`) comes from `sy/bootstrap-wysiwyg`, whose assets the same hook copies.
 
 ## Page methods
 

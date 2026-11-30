@@ -50,7 +50,13 @@ class ArticleConverter implements IConverter {
 	 * {@inheritDoc}
 	 */
 	public function urlToParams($url) {
-		$uri = parse_url($url, PHP_URL_PATH);
+		// Same guard as the sy/bootstrap converters: a null or empty URL is not
+		// this converter's business, and parse_url() rejects null in PHP 8.1+.
+		if (is_null($url)) return false;
+		$url = trim($url);
+		if (empty($url)) return false;
+
+		$uri = parse_url($url, PHP_URL_PATH) ?? '';
 		$queryString = parse_url($url, PHP_URL_QUERY);
 
 		list($alias) = sscanf(substr($uri, strlen(WEB_ROOT) + 1), $this->prefix . "%s");

@@ -20,7 +20,8 @@ which copies the plugin files where they belong and migrates its schema:
    `assets/wysiwyg/templates/article`: the neutral JSON template lists and their
    images, discovered through `templates-json` and editor agnostic — see
    `sy/bootstrap-wysiwyg` §Templates);
-3. `assets/css/app.css` — rebuilt when a plugin `.scss` file is newer than it; Gulp reads
+3. `assets/css/app.css` — rebuilt when a plugin `.scss` file or an installed package
+   is newer than it; Gulp reads
    `protected/vendor/sy/bootstrap-*/scss/*.scss` directly, so nothing is imported into
    `app.scss`;
 4. `flyway repair` then `migrate` — on the core schema and on the plugin schema

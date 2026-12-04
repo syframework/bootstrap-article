@@ -26,7 +26,7 @@ class EditorConfig {
 	 * @param string     $content Sanitized initial HTML
 	 * @param bool       $editable
 	 * @param array      $urls               load, save, image_browse, image_upload, file_browse, file_upload, component_render, component_metadata
-	 * @param array      $assets             engine, ckeditorJs, ckeditorRoot, plugins
+	 * @param array      $assets             engine, ckeditorJs, templates, plugins
 	 * @param array      $componentAllowlist Components the project authorizes
 	 * @param string|null $uiLang            CKEditor UI language (defaults to the article language)
 	 * @return array
@@ -68,9 +68,10 @@ class EditorConfig {
 			// Presentation: the engine owns it, not the Content.js handler.
 			'image-class'     => 'img-fluid',
 			'blocks-indent'   => true,
-			'templates'       => 'bootstrap-article',
-			'templates-files' => [
-				$assets['ckeditorRoot'] . '/templates/article/js/' . $lang . '.js',
+			// Neutral template list (Lot 1.3): no editor asset root, no
+			// `window.SY_CKEDITOR_ROOT`, the JSON names its own list.
+			'templates-json'  => [
+				$assets['templates'] . '/article/' . $lang . '.json',
 			],
 			'extra-plugins'  => $extraPlugins,
 			'remove-plugins' => ['about', 'exportpdf', 'bidi', 'font', 'forms', 'language', 'pagebreak', 'newpage', 'wsc', 'scayt', 'flash', 'smiley'],
@@ -110,10 +111,9 @@ class EditorConfig {
 			'autosave'     => ['interval' => 60000, 'on-blur' => true, 'on-dialog-close' => true],
 			'guard-unload' => true,
 			'assets'       => [
-				'engine'        => $assets['engine'],
-				'ckeditor-js'   => $assets['ckeditorJs'],
-				'ckeditor-root' => $assets['ckeditorRoot'],
-				'plugins'       => $assets['plugins'],
+				'engine'      => $assets['engine'],
+				'ckeditor-js' => $assets['ckeditorJs'],
+				'plugins'     => $assets['plugins'],
 			],
 		];
 	}

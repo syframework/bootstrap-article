@@ -46,7 +46,7 @@ class ArticleEditorConfigTest extends TestCase {
 			[
 				'engine'        => '/assets/js/wysiwyg.js',
 				'ckeditorJs'    => '/ckeditor.js',
-				'ckeditorRoot'  => '/assets/ckeditor',
+				'templates'     => '/assets/wysiwyg/templates',
 				'plugins'       => '/assets/js/plugins',
 			]
 		);
@@ -61,7 +61,9 @@ class ArticleEditorConfigTest extends TestCase {
 		$this->assertSame('img-fluid', $options['image-class']);
 		$this->assertTrue($options['blocks-indent']);
 		$this->assertArrayNotHasKey('image-strip-style', $options);
-		$this->assertSame('/assets/ckeditor/templates/article/js/fr.js', $options['templates-files'][0]);
+		$this->assertSame('/assets/wysiwyg/templates/article/fr.json', $options['templates-json'][0]);
+		$this->assertArrayNotHasKey('templates-files', $options);
+		$this->assertArrayNotHasKey('ckeditor-root', $options['assets']);
 		$this->assertNotContains('sycomponent', $options['extra-plugins']);
 		$this->assertNotContains('Sycomponent', $this->toolbarItems($options, 'insert'));
 		$this->assertTrue($options['editable']);
@@ -94,7 +96,7 @@ class ArticleEditorConfigTest extends TestCase {
 			[
 				'engine'       => '/assets/js/wysiwyg.js',
 				'ckeditorJs'   => '/ckeditor.js',
-				'ckeditorRoot' => '/assets/ckeditor',
+				'templates'    => '/assets/wysiwyg/templates',
 				'plugins'      => '/assets/js/plugins',
 			],
 			[],
@@ -103,7 +105,7 @@ class ArticleEditorConfigTest extends TestCase {
 
 		$this->assertSame('fr', $options['config']['language']);
 		$this->assertSame(['id' => 42, 'lang' => 'en'], $options['save-data']);
-		$this->assertSame('/assets/ckeditor/templates/article/js/en.js', $options['templates-files'][0]);
+		$this->assertSame('/assets/wysiwyg/templates/article/en.json', $options['templates-json'][0]);
 	}
 
 	public function testComponentsAreEnabledWhenTheProjectAllowsThem() {
@@ -126,7 +128,7 @@ class ArticleEditorConfigTest extends TestCase {
 			[
 				'engine'        => '/assets/js/wysiwyg.js',
 				'ckeditorJs'    => '/ckeditor.js',
-				'ckeditorRoot'  => '/assets/ckeditor',
+				'templates'     => '/assets/wysiwyg/templates',
 				'plugins'       => '/assets/js/plugins',
 			],
 			['Project\\Component\\Article\\Map']

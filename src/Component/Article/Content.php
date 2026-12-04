@@ -156,10 +156,14 @@ class Content extends \Sy\Component\WebComponent {
 				'component_metadata' => Url::build('editor', 'article/metadata', ['id' => $this->id, 'lang' => $this->lang]),
 			],
 			[
-				'engine'        => EditorAssets::engine(),
-				'ckeditorJs'    => EditorAssets::js(),
-				'ckeditorRoot'  => EditorAssets::root(),
-				'plugins'       => EditorAssets::plugins(),
+				'engine'     => EditorAssets::engine(),
+				'ckeditorJs' => EditorAssets::js(),
+				// Neutral template root, copied by `@sy install` with the
+				// other assets. Computed here rather than through
+				// `EditorAssets::templates()` so the plugin also installs on
+				// an engine that predates the option (1.13).
+				'templates'  => WEB_ROOT . '/assets/wysiwyg/templates',
+				'plugins'    => EditorAssets::plugins(),
 			],
 			$componentAllowlist,
 			$uiLang
@@ -172,8 +176,7 @@ class Content extends \Sy\Component\WebComponent {
 			$this->setVar('UPDATE_ARTICLE_FORM', $updateForm);
 
 			$js->setVars([
-				'ELEMENT_ID'    => 'article-content',
-				'CKEDITOR_ROOT' => json_encode(EditorAssets::root()),
+				'ELEMENT_ID' => 'article-content',
 			]);
 			$js->setBlock('UPDATE_BLOCK');
 			$this->setBlock('UPDATE_BTN_BLOCK');

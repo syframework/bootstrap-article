@@ -65,6 +65,9 @@ class EditorConfig {
 				],
 			],
 			'allowed-content' => self::ALLOWED_CONTENT,
+			// Presentation: the engine owns it, not the Content.js handler.
+			'image-class'     => 'img-fluid',
+			'blocks-indent'   => true,
 			'templates'       => 'bootstrap-article',
 			'templates-files' => [
 				$assets['ckeditorRoot'] . '/templates/article/js/' . $lang . '.js',

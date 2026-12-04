@@ -57,6 +57,10 @@ class ArticleEditorConfigTest extends TestCase {
 		$this->assertSame(['id' => 42, 'lang' => 'fr'], $options['load-data']);
 		$this->assertSame('/assets/js/wysiwyg.js', $options['assets']['engine']);
 		$this->assertSame(EditorConfig::ALLOWED_CONTENT, $options['allowed-content']);
+		// Lot 1.1: presentation is engine-side (sy/bootstrap-wysiwyg >= 1.13).
+		$this->assertSame('img-fluid', $options['image-class']);
+		$this->assertTrue($options['blocks-indent']);
+		$this->assertArrayNotHasKey('image-strip-style', $options);
 		$this->assertSame('/assets/ckeditor/templates/article/js/fr.js', $options['templates-files'][0]);
 		$this->assertNotContains('sycomponent', $options['extra-plugins']);
 		$this->assertNotContains('Sycomponent', $this->toolbarItems($options, 'insert'));

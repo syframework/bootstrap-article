@@ -156,14 +156,12 @@ class Content extends \Sy\Component\WebComponent {
 				'component_metadata' => Url::build('editor', 'article/metadata', ['id' => $this->id, 'lang' => $this->lang]),
 			],
 			[
-				'engine'     => EditorAssets::engine(),
-				'ckeditorJs' => EditorAssets::js(),
-				// Neutral template root, copied by `@sy install` with the
-				// other assets. Computed here rather than through
-				// `EditorAssets::templates()` so the plugin also installs on
-				// an engine that predates the option (1.13).
-				'templates'  => WEB_ROOT . '/assets/wysiwyg/templates',
-				'plugins'    => EditorAssets::plugins(),
+				'engine'    => EditorAssets::engine(),
+				// HugeRTE (Lot 3): the engine derives `base_url` and the theme
+				// from this script, so a self-hosted copy works the same way.
+				'editorJs'  => EditorAssets::hugerte(),
+				'templates' => EditorAssets::templates(),
+				'plugins'   => EditorAssets::plugins(),
 			],
 			$componentAllowlist,
 			$uiLang
@@ -202,13 +200,6 @@ class Content extends \Sy\Component\WebComponent {
 
 		// Add javascript code
 		$this->addJsCode($js);
-
-		// Hide ckeditor warning message
-		$this->addCssCode('
-			.cke_notification_warning {
-				display: none;
-			}
-		');
 	}
 
 }

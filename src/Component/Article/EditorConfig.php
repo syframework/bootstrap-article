@@ -2,11 +2,13 @@
 namespace Sy\Bootstrap\Component\Article;
 
 /**
- * CKEditor configuration for the article editor.
+ * HugeRTE configuration for the article editor (Lot 3).
  *
- * `styles` is false on purpose: HtmlSanitizer removes inline styles, so the
- * editor must not offer content that the save path would silently discard.
- * Layout is expressed with Bootstrap classes.
+ * The toolbar uses HugeRTE's own item names: `code` replaces `Sourcedialog`,
+ * `creatediv` is the button shipped by `sy/bootstrap-wysiwyg` (HugeRTE has no
+ * `CreateDiv`), `template` reads the neutral template list. Presentation and
+ * alignment are class-based — `image-class` and `align-classes` are applied by
+ * the engine — because `HtmlSanitizer` drops every inline style on save.
  */
 class EditorConfig {
 
@@ -19,6 +21,9 @@ class EditorConfig {
 		],
 	];
 
+	/** HugeRTE plugins the article toolbar needs (CDN build). */
+	public const PLUGINS = 'anchor charmap code hr image link lists media save searchreplace table template visualblocks';
+
 	/**
 	 * @param int|string $id
 	 * @param string     $lang
@@ -26,22 +31,23 @@ class EditorConfig {
 	 * @param string     $content Sanitized initial HTML
 	 * @param bool       $editable
 	 * @param array      $urls               load, save, image_browse, image_upload, file_browse, file_upload, component_render, component_metadata
-	 * @param array      $assets             engine, ckeditorJs, templates, plugins
+	 * @param array      $assets             engine, editorJs, templates, plugins
 	 * @param array      $componentAllowlist Components the project authorizes
-	 * @param string|null $uiLang            CKEditor UI language (defaults to the article language)
+	 * @param string|null $uiLang            Editor UI language (defaults to the article language)
 	 * @return array
 	 */
 	public static function build($id, $lang, $csrf, $content, $editable, array $urls, array $assets, array $componentAllowlist = [], $uiLang = null) {
-		$extraPlugins = ['sourcedialog', 'tableresize', 'uploadimage', 'uploadfile'];
-		$insertItems  = ['Image', 'Table', 'HorizontalRule', 'SpecialChar', 'Iframe'];
+		$extraPlugins = ['creatediv'];
+		$insertItems  = ['image', 'table', 'hr', 'charmap', 'media'];
 		if ($componentAllowlist !== []) {
 			$extraPlugins[] = 'sycomponent';
-			array_unshift($insertItems, 'Sycomponent');
+			array_unshift($insertItems, 'sycomponent');
 		}
 
 		return [
 			'element-id' => 'article-content',
 			'mode'       => 'inline',
+			'driver'     => 'hugerte',
 			'container'  => true,
 			'editable'   => $editable,
 			'content'    => $content,
@@ -65,16 +71,17 @@ class EditorConfig {
 				],
 			],
 			'allowed-content' => self::ALLOWED_CONTENT,
-			// Presentation: the engine owns it, not the Content.js handler.
+			// Presentation and alignment: the engine writes classes, never
+			// `style`, which the sanitizer would drop on save.
 			'image-class'     => 'img-fluid',
 			'blocks-indent'   => true,
-			// Neutral template list (Lot 1.3): no editor asset root, no
+			'align-classes'   => ['text-start', 'text-center', 'text-end', 'text-justify'],
+			// Neutral template list: no editor asset root, no
 			// `window.SY_CKEDITOR_ROOT`, the JSON names its own list.
 			'templates-json'  => [
 				$assets['templates'] . '/article/' . $lang . '.json',
 			],
 			'extra-plugins'  => $extraPlugins,
-			'remove-plugins' => ['about', 'exportpdf', 'bidi', 'font', 'forms', 'language', 'pagebreak', 'newpage', 'wsc', 'scayt', 'flash', 'smiley'],
 			'components'     => [
 				'enabled'      => $componentAllowlist !== [],
 				'allowlist'    => $componentAllowlist,
@@ -86,36 +93,59 @@ class EditorConfig {
 			'config'         => [
 				// The editor UI follows the user preference, not the article
 				// language: an English article can be edited by a French user.
-				'language' => $uiLang ?: $lang,
-				'toolbar'  => [
-					['name' => 'document', 'items' => ['Sourcedialog', '-', 'Save', '-', 'Templates']],
-					['name' => 'clipboard', 'items' => ['Cut', 'Copy', 'Paste', 'PasteText', 'PasteFromWord', '-', 'Undo', 'Redo']],
-					['name' => 'basicstyles', 'items' => ['Bold', 'Italic', 'Underline', 'Strike', 'Subscript', 'Superscript', '-', 'CopyFormatting', 'RemoveFormat']],
-					'/',
-					['name' => 'paragraph', 'items' => ['NumberedList', 'BulletedList', '-', 'Outdent', 'Indent', '-', 'Blockquote', 'CreateDiv', '-', 'JustifyLeft', 'JustifyCenter', 'JustifyRight', 'JustifyBlock']],
-					['name' => 'links', 'items' => ['Link', 'Unlink', 'Anchor']],
-					['name' => 'insert', 'items' => $insertItems],
-					'/',
-					['name' => 'styles', 'items' => ['Styles', 'Format']],
-					['name' => 'colors', 'items' => ['TextColor', 'BGColor']],
-					['name' => 'tools', 'items' => ['ShowBlocks']],
+				'language'         => $uiLang ?: $lang,
+				'menubar'          => false,
+				'statusbar'        => false,
+				// Accents stay as typed: the save path sanitizes HTML, it does
+				// not re-encode entities.
+				'entity_encoding'  => 'raw',
+				'plugins'          => self::PLUGINS,
+				'toolbar'          => self::toolbar($componentAllowlist !== []),
+				'block_formats'    => 'Paragraphe=p;Titre 1=h1;Titre 2=h2;Titre 3=h3;Titre 4=h4;Titre 5=h5;Titre 6=h6;Bloc=div',
+				'style_formats'    => [
+					['title' => 'Chapô', 'selector' => 'p', 'classes' => 'lead'],
+					['title' => 'Petit texte', 'selector' => 'p,div,span', 'classes' => 'small'],
+					['title' => 'Texte atténué', 'selector' => 'p,div,span', 'classes' => 'text-muted'],
+					['title' => 'Mise en avant', 'selector' => 'p,div', 'classes' => 'alert alert-info'],
+					['title' => 'Bouton', 'selector' => 'a', 'classes' => 'btn btn-primary'],
 				],
-				'justifyClasses'           => ['text-left', 'text-center', 'text-right', 'text-justify'],
-				'disallowedContent'        => 'script; *[on*]; *{*}; img{width,height}',
-				'templates_replaceContent' => false,
-				'title'                    => false,
-				'startupFocus'             => true,
-				'linkShowAdvancedTab'      => false,
-				'clipboard_handleImages'   => false,
+				'paste_data_images' => false,
+				'browser_spellcheck' => true,
 			],
 			'autosave'     => ['interval' => 60000, 'on-blur' => true, 'on-dialog-close' => true],
 			'guard-unload' => true,
 			'assets'       => [
-				'engine'      => $assets['engine'],
-				'ckeditor-js' => $assets['ckeditorJs'],
-				'plugins'     => $assets['plugins'],
+				'engine'    => $assets['engine'],
+				'editor-js' => $assets['editorJs'],
+				'plugins'   => $assets['plugins'],
 			],
 		];
+	}
+
+	/**
+	 * HugeRTE toolbar: `|` separates groups.
+	 *
+	 * @param bool $withComponents
+	 * @return string
+	 */
+	private static function toolbar($withComponents) {
+		$insert = ['image', 'table', 'hr', 'charmap', 'media'];
+		if ($withComponents) array_unshift($insert, 'sycomponent');
+		$insert[] = 'creatediv';
+
+		return implode(' | ', [
+			'code save template',
+			'undo redo',
+			'cut copy paste pastetext',
+			'bold italic underline strikethrough',
+			'subscript superscript removeformat',
+			'numlist bullist outdent indent blockquote',
+			'alignleft aligncenter alignright alignjustify',
+			'link unlink anchor',
+			implode(' ', $insert),
+			'styles blocks',
+			'visualblocks',
+		]);
 	}
 
 }

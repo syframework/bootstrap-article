@@ -27,45 +27,28 @@ class ArticleEditorConfigTest extends TestCase {
 	}
 
 	public function testBuildMapsIdentityAndAssets() {
-		$options = EditorConfig::build(
-			42,
-			'fr',
-			'csrf',
-			'<p>safe</p>',
-			true,
-			[
-				'load'             => '/api/article',
-				'save'             => '/api/article',
-				'image_browse'     => '/editor/article/browse',
-				'image_upload'     => '/editor/article/upload',
-				'file_browse'      => '/editor/article/browse',
-				'file_upload'      => '/editor/article/upload',
-				'component_render' => '/editor/article/render',
-				'component_metadata' => '/editor/article/metadata',
-			],
-			[
-				'engine'        => '/assets/js/wysiwyg.js',
-				'ckeditorJs'    => '/ckeditor.js',
-				'templates'     => '/assets/wysiwyg/templates',
-				'plugins'       => '/assets/js/plugins',
-			]
-		);
+		$options = $this->build();
 
 		$this->assertSame('article-content', $options['element-id']);
+		$this->assertSame('inline', $options['mode']);
+		// Lot 3: the article editor runs on HugeRTE, not on the CKEditor default.
+		$this->assertSame('hugerte', $options['driver']);
 		$this->assertSame('/api/article', $options['load-url']);
 		$this->assertSame(['id' => 42, 'lang' => 'fr'], $options['save-data']);
 		$this->assertSame(['id' => 42, 'lang' => 'fr'], $options['load-data']);
 		$this->assertSame('/assets/js/wysiwyg.js', $options['assets']['engine']);
+		$this->assertSame('/hugerte.min.js', $options['assets']['editor-js']);
+		$this->assertArrayNotHasKey('ckeditor-js', $options['assets']);
+		$this->assertArrayNotHasKey('ckeditor-root', $options['assets']);
 		$this->assertSame(EditorConfig::ALLOWED_CONTENT, $options['allowed-content']);
-		// Lot 1.1: presentation is engine-side (sy/bootstrap-wysiwyg >= 1.13).
+		// Lot 1.1: presentation is engine-side.
 		$this->assertSame('img-fluid', $options['image-class']);
 		$this->assertTrue($options['blocks-indent']);
+		// Lot 3: alignment writes Bootstrap classes, never `style`.
+		$this->assertSame(['text-start', 'text-center', 'text-end', 'text-justify'], $options['align-classes']);
 		$this->assertArrayNotHasKey('image-strip-style', $options);
 		$this->assertSame('/assets/wysiwyg/templates/article/fr.json', $options['templates-json'][0]);
 		$this->assertArrayNotHasKey('templates-files', $options);
-		$this->assertArrayNotHasKey('ckeditor-root', $options['assets']);
-		$this->assertNotContains('sycomponent', $options['extra-plugins']);
-		$this->assertNotContains('Sycomponent', $this->toolbarItems($options, 'insert'));
 		$this->assertTrue($options['editable']);
 		$this->assertFalse($options['components']['enabled']);
 		$this->assertSame([], $options['components']['allowlist']);
@@ -76,78 +59,87 @@ class ArticleEditorConfigTest extends TestCase {
 		$this->assertArrayNotHasKey('CKEDITOR', $options);
 	}
 
+	/**
+	 * The toolbar is HugeRTE's own syntax: `|` separated groups of item names,
+	 * no CKEditor group arrays.
+	 */
+	public function testToolbarIsHugeRteSyntax() {
+		$toolbar = $this->build()['config']['toolbar'];
+
+		$this->assertIsString($toolbar);
+		$this->assertStringContainsString('code save template', $toolbar);
+		$this->assertStringContainsString('alignleft aligncenter alignright alignjustify', $toolbar);
+		$this->assertStringContainsString('creatediv', $toolbar);
+		$this->assertStringNotContainsString('Sourcedialog', $toolbar);
+		$this->assertStringNotContainsString('JustifyLeft', $toolbar);
+		$this->assertStringNotContainsString('Sycomponent', $toolbar);
+		// No component, no component button.
+		$this->assertStringNotContainsString('sycomponent', $toolbar);
+	}
+
+	public function testToolbarGetsTheComponentButtonWhenComponentsAreAllowed() {
+		$options = $this->build(['Project\\Component\\Article\\Map']);
+
+		$this->assertStringContainsString('sycomponent', $options['config']['toolbar']);
+		$this->assertContains('sycomponent', $options['extra-plugins']);
+		$this->assertContains('creatediv', $options['extra-plugins']);
+		$this->assertTrue($options['components']['enabled']);
+		$this->assertSame(['Project\\Component\\Article\\Map'], $options['components']['allowlist']);
+	}
+
+	/**
+	 * `style_formats` is class-based on purpose: `HtmlSanitizer` drops every
+	 * inline style, so a style that writes `style="..."` would lose the
+	 * author's formatting on save.
+	 */
+	public function testStyleFormatsAreClassBased() {
+		$config = $this->build()['config'];
+
+		$this->assertStringContainsString('Titre 1=h1', $config['block_formats']);
+		$this->assertNotEmpty($config['style_formats']);
+		foreach ($config['style_formats'] as $format) {
+			$this->assertArrayNotHasKey('styles', $format);
+			$this->assertArrayHasKey('classes', $format);
+		}
+		$this->assertSame('raw', $config['entity_encoding']);
+		$this->assertFalse($config['menubar']);
+		$this->assertFalse($config['statusbar']);
+	}
+
 	public function testUiLanguageIsSeparateFromTheArticleLanguage() {
-		$options = EditorConfig::build(
-			42,
-			'en',
-			'csrf',
-			'<p>safe</p>',
-			true,
-			[
-				'load'             => '/api/article',
-				'save'             => '/api/article',
-				'image_browse'     => '/editor/article/browse',
-				'image_upload'     => '/editor/article/upload',
-				'file_browse'      => '/editor/article/browse',
-				'file_upload'      => '/editor/article/upload',
-				'component_render' => '/editor/article/render',
-				'component_metadata' => '/editor/article/metadata',
-			],
-			[
-				'engine'       => '/assets/js/wysiwyg.js',
-				'ckeditorJs'   => '/ckeditor.js',
-				'templates'    => '/assets/wysiwyg/templates',
-				'plugins'      => '/assets/js/plugins',
-			],
-			[],
-			'fr'
-		);
+		$options = $this->build([], [], 'fr', 'en');
 
 		$this->assertSame('fr', $options['config']['language']);
 		$this->assertSame(['id' => 42, 'lang' => 'en'], $options['save-data']);
 		$this->assertSame('/assets/wysiwyg/templates/article/en.json', $options['templates-json'][0]);
 	}
 
-	public function testComponentsAreEnabledWhenTheProjectAllowsThem() {
-		$options = EditorConfig::build(
+	private function build(array $allowlist = [], array $assets = [], $uiLang = null, $lang = 'fr') {
+		return EditorConfig::build(
 			42,
-			'fr',
+			$lang,
 			'csrf',
 			'<p>safe</p>',
 			true,
 			[
-				'load'             => '/api/article',
-				'save'             => '/api/article',
-				'image_browse'     => '/editor/article/browse',
-				'image_upload'     => '/editor/article/upload',
-				'file_browse'      => '/editor/article/browse',
-				'file_upload'      => '/editor/article/upload',
-				'component_render' => '/editor/article/render',
+				'load'               => '/api/article',
+				'save'               => '/api/article',
+				'image_browse'       => '/editor/article/browse',
+				'image_upload'       => '/editor/article/upload',
+				'file_browse'        => '/editor/article/browse',
+				'file_upload'        => '/editor/article/upload',
+				'component_render'   => '/editor/article/render',
 				'component_metadata' => '/editor/article/metadata',
 			],
-			[
-				'engine'        => '/assets/js/wysiwyg.js',
-				'ckeditorJs'    => '/ckeditor.js',
-				'templates'     => '/assets/wysiwyg/templates',
-				'plugins'       => '/assets/js/plugins',
+			$assets + [
+				'engine'    => '/assets/js/wysiwyg.js',
+				'editorJs'  => '/hugerte.min.js',
+				'templates' => '/assets/wysiwyg/templates',
+				'plugins'   => '/assets/js/plugins',
 			],
-			['Project\\Component\\Article\\Map']
+			$allowlist,
+			$uiLang
 		);
-
-		$this->assertTrue($options['components']['enabled']);
-		$this->assertContains('sycomponent', $options['extra-plugins']);
-		$this->assertContains('Sycomponent', $this->toolbarItems($options, 'insert'));
-		$this->assertSame(['Project\\Component\\Article\\Map'], $options['components']['allowlist']);
-		$this->assertSame('/editor/article/render', $options['components']['render-url']);
-		$this->assertSame('/editor/article/metadata', $options['components']['metadata-url']);
-		$this->assertFalse($options['components']['strict']);
-	}
-
-	private function toolbarItems(array $options, $group) {
-		foreach ($options['config']['toolbar'] as $item) {
-			if (is_array($item) and ($item['name'] ?? null) === $group) return $item['items'];
-		}
-		return [];
 	}
 
 }

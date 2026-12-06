@@ -84,6 +84,10 @@ class EditorConfig {
 			// `style`, which the sanitizer would drop on save.
 			'image-class'     => 'img-fluid',
 			'blocks-indent'   => true,
+			// Ghost insertion block between blocks and after the last one:
+			// a trailing component can then be followed without the
+			// "click, ArrowRight, Enter" detour.
+			'insert-line'     => true,
 			'align-classes'   => ['text-start', 'text-center', 'text-end', 'text-justify'],
 			// Neutral template list: no editor asset root, no
 			// `window.SY_CKEDITOR_ROOT`, the JSON names its own list.

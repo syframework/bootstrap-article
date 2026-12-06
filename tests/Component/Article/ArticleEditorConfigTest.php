@@ -44,6 +44,8 @@ class ArticleEditorConfigTest extends TestCase {
 		// Lot 1.1: presentation is engine-side.
 		$this->assertSame('img-fluid', $options['image-class']);
 		$this->assertTrue($options['blocks-indent']);
+		// Insertion of a block below a trailing component.
+		$this->assertTrue($options['insert-line']);
 		// Lot 3: alignment writes Bootstrap classes, never `style`.
 		$this->assertSame(['text-start', 'text-center', 'text-end', 'text-justify'], $options['align-classes']);
 		$this->assertArrayNotHasKey('image-strip-style', $options);

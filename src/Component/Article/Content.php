@@ -170,6 +170,10 @@ class Content extends \Sy\Component\WebComponent {
 
 		// Update
 		if ($canEdit) {
+			// Sticky slot the HugeRTE toolbar is mounted in (see EditorConfig).
+			// Only for editors: the slot reserves a constant height, which would
+			// be an empty band on a read-only article.
+			$this->setBlock('EDITOR_TOOLBAR_BLOCK');
 			$updateForm = new \Sy\Bootstrap\Component\Article\Update($this->id, $this->lang);
 			$this->setVar('UPDATE_ARTICLE_FORM', $updateForm);
 

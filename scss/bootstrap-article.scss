@@ -22,8 +22,9 @@
 }
 
 // HugeRTE toolbar (inline mode, `fixed_toolbar_container`): the bar must stay
-// under the fixed navbar while the article scrolls. Empty when the editor is
-// not active, so it takes no room on a read-only article.
+// under the fixed navbar while the article scrolls. Rendered by `Content.html`
+// for editors only (`EDITOR_TOOLBAR_BLOCK`), so a read-only article has no
+// band at all.
 //
 // The bar itself has no background and no border: HugeRTE draws its toolbar as
 // a white rounded pill, which reads better than a full width band over an
@@ -33,12 +34,24 @@
 	top: 100px;
 	z-index: 1001;
 
-	&:not(:empty) {
-		// Keep the pill clear of the article buttons (edit / settings / delete),
-		// which float on the right.
-		padding-right: 3rem;
-		margin-bottom: .5rem;
+	// The bar is only an anchor: its empty area must not swallow the clicks
+	// meant for the article buttons (edit / settings / delete) that float on
+	// the right, otherwise "finish editing" needs two clicks — the first one
+	// only dismisses the toolbar.
+	pointer-events: none;
+
+	> * {
+		pointer-events: auto;
 	}
+
+	// Keep the pill clear of the article buttons.
+	padding-right: 3rem;
+	margin-bottom: .5rem;
+
+	// The toolbar is unmounted on blur: reserving the pill height keeps the
+	// layout still, otherwise the article buttons move under the pointer
+	// between `mousedown` and `mouseup` and the click is lost.
+	min-height: 2.75rem;
 }
 
 // Inline editing draws the browser focus ring around the whole article — a

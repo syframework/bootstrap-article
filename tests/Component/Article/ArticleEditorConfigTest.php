@@ -56,6 +56,10 @@ class ArticleEditorConfigTest extends TestCase {
 		$this->assertSame('/editor/article/metadata', $options['components']['metadata-url']);
 		$this->assertFalse($options['components']['strict']);
 		$this->assertSame('fr', $options['config']['language']);
+		// The inline toolbar lives in the sticky bar rendered by Content.html,
+		// otherwise it scrolls away with a long article.
+		$this->assertSame('#article-editor-toolbar', $options['config']['fixed_toolbar_container']);
+		$this->assertSame('article-editor-toolbar', EditorConfig::TOPBAR_ID);
 		$this->assertArrayNotHasKey('CKEDITOR', $options);
 	}
 
@@ -110,6 +114,10 @@ class ArticleEditorConfigTest extends TestCase {
 		$options = $this->build([], [], 'fr', 'en');
 
 		$this->assertSame('fr', $options['config']['language']);
+		// The inline toolbar lives in the sticky bar rendered by Content.html,
+		// otherwise it scrolls away with a long article.
+		$this->assertSame('#article-editor-toolbar', $options['config']['fixed_toolbar_container']);
+		$this->assertSame('article-editor-toolbar', EditorConfig::TOPBAR_ID);
 		$this->assertSame(['id' => 42, 'lang' => 'en'], $options['save-data']);
 		$this->assertSame('/assets/wysiwyg/templates/article/en.json', $options['templates-json'][0]);
 	}

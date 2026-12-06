@@ -12,6 +12,15 @@ namespace Sy\Bootstrap\Component\Article;
  */
 class EditorConfig {
 
+	/**
+	 * Sticky bar the HugeRTE toolbar is mounted in (`fixed_toolbar_container`).
+	 *
+	 * Inline editors draw their toolbar at the top of the editable element: on
+	 * a long article it scrolls out of view. Docking it in this bar, which is
+	 * `position: sticky`, keeps it on screen, like the CMS topbar.
+	 */
+	public const TOPBAR_ID = 'article-editor-toolbar';
+
 	public const ALLOWED_CONTENT = [
 		'$1' => [
 			'elements'   => ['@dtd' => true],
@@ -96,6 +105,10 @@ class EditorConfig {
 				'language'         => $uiLang ?: $lang,
 				'menubar'          => false,
 				'statusbar'        => false,
+				// Inline mode only: mount the toolbar in the sticky bar above the
+				// article (see `Content.html`), not in the floating panel that
+				// scrolls away with the content.
+				'fixed_toolbar_container' => '#' . self::TOPBAR_ID,
 				// Accents stay as typed: the save path sanitizes HTML, it does
 				// not re-encode entities.
 				'entity_encoding'  => 'raw',

@@ -12,13 +12,13 @@
 			"title": "Image avec légende",
 			"description": "Une image avec une légende en dessous.",
 			"image": "image-with-caption.gif",
-			"content": "<div><figure class=\"figure\">\n<img src=\"https://picsum.photos/800/400\" class=\"figure-img img-fluid rounded\" alt=\"\">\n<figcaption class=\"figure-caption\">Une légende pour cette image.</figcaption>\n</figure></div><p>&nbsp;</p>"
+			"content": "<div><figure class=\"figure\">\n<img src=\"https://picsum.photos/800/400\" class=\"figure-img img-fluid rounded\" alt=\"\">\n<figcaption class=\"figure-caption\">Une légende pour cette image.</figcaption>\n</figure></div>"
 		},
 		{
 			"title": "2 colonnes",
 			"description": "Disposition en 2 colonnes sur desktop et 1 colonne sur mobile",
 			"image": "two-columns.gif",
-			"content": "<div class=\"row mb-3\">\n<div class=\"col-sm\">\n<p>\nLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.\n</p>\n</div>\n<div class=\"col-sm\">\n<p>\nLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.\n</p>\n</div>\n</div><p>&nbsp;</p>"
+			"content": "<div class=\"row mb-3\">\n<div class=\"col-sm\">\n<p>\nLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.\n</p>\n</div>\n<div class=\"col-sm\">\n<p>\nLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.\n</p>\n</div>\n</div>"
 		}
 	]
 }

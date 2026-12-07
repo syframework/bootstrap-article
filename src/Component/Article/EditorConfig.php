@@ -1,6 +1,8 @@
 <?php
 namespace Sy\Bootstrap\Component\Article;
 
+use Sy\Bootstrap\Wysiwyg\Preset\Bootstrap5;
+
 /**
  * HugeRTE configuration for the article editor (Lot 3).
  *
@@ -86,22 +88,15 @@ class EditorConfig {
 			// Classes offered in the image dialog, on top of `img-fluid`
 			// (always applied by the engine): the author picks one entry and
 			// the attribute becomes `<img-fluid> <entry>`, never less.
-			'image-classes'   => [
-				['title' => 'Pleine largeur', 'class' => ''],
-				['title' => 'Arrondie', 'class' => 'rounded'],
-				['title' => 'Ombre', 'class' => 'shadow'],
-				['title' => 'Arrondie et ombre', 'class' => 'rounded shadow'],
-				['title' => 'Bordure', 'class' => 'img-thumbnail'],
-				['title' => 'Cercle', 'class' => 'rounded-circle'],
-				['title' => 'Flottante à gauche', 'class' => 'float-start'],
-				['title' => 'Flottante à droite', 'class' => 'float-end'],
-			],
+			'image-classes'   => Bootstrap5::IMAGE_CLASSES,
 			'blocks-indent'   => true,
 			// Ghost insertion block between blocks and after the last one:
 			// a trailing component can then be followed without the
 			// "click, ArrowRight, Enter" detour.
 			'insert-line'     => true,
-			'align-classes'   => ['text-start', 'text-center', 'text-end', 'text-justify'],
+			// Shared with the CMS and Place editors: one definition of the
+			// Bootstrap 5 alignment classes and image classes.
+			'align-classes'   => Bootstrap5::ALIGN_CLASSES,
 			// The article toolbar is long: `wrap` grows the sticky bar with
 			// extra rows instead of hiding the rest behind a `…` button whose
 			// drawer floated over the top of the article.

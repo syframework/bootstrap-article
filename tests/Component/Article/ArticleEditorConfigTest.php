@@ -3,6 +3,7 @@ namespace Sy\Test\Component\Article;
 
 use PHPUnit\Framework\TestCase;
 use Sy\Bootstrap\Component\Article\EditorConfig;
+use Sy\Bootstrap\Wysiwyg\Preset\Bootstrap5;
 
 class ArticleEditorConfigTest extends TestCase {
 
@@ -49,6 +50,8 @@ class ArticleEditorConfigTest extends TestCase {
 		// Lot 3: alignment writes Bootstrap classes, never `style`.
 		$this->assertSame(['text-start', 'text-center', 'text-end', 'text-justify'], $options['align-classes']);
 		// Image dialog: `img-fluid` is the base class, the entries add to it.
+		$this->assertSame(Bootstrap5::IMAGE_CLASSES, $options['image-classes']);
+		$this->assertSame(Bootstrap5::ALIGN_CLASSES, $options['align-classes']);
 		$this->assertSame([
 			['title' => 'Pleine largeur', 'class' => ''],
 			['title' => 'Arrondie', 'class' => 'rounded'],

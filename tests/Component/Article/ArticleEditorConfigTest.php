@@ -89,7 +89,10 @@ class ArticleEditorConfigTest extends TestCase {
 		$toolbar = $this->build()['config']['toolbar'];
 
 		$this->assertIsString($toolbar);
-		$this->assertStringContainsString('code save sytemplate', $toolbar);
+		$this->assertStringContainsString('save sytemplate', $toolbar);
+		// The source view and « Show blocks » left the toolbars.
+		$this->assertStringNotContainsString('code', $toolbar);
+		$this->assertStringNotContainsString('visualblocks', $toolbar);
 		$this->assertStringContainsString('alignleft aligncenter alignright alignjustify', $toolbar);
 		$this->assertStringContainsString('creatediv', $toolbar);
 		$this->assertStringNotContainsString('Sourcedialog', $toolbar);

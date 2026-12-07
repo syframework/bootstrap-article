@@ -36,8 +36,12 @@ class EditorConfig {
 	/** HugeRTE plugins the article toolbar needs (CDN build). */
 	// No `hr`: HugeRTE 1.0.15 ships no such plugin (`plugins/hr` answers 404
 	// on the CDN), the button would be dead and the console would log a
-	// failed load.
-	public const PLUGINS = 'anchor charmap code image link lists media save searchreplace table visualblocks';
+	// failed load. No `code` / `visualblocks` either: the insertion frame,
+	// the hover ring, `Div…`, the templates and the dialogs cover what
+	// authors used the source view for, and `Show blocks` duplicates the
+	// frame. A project that wants the source view back adds `code` to its
+	// own `extra-plugins` and to its toolbar.
+	public const PLUGINS = 'anchor charmap image link lists media save searchreplace table';
 
 	/**
 	 * @param int|string $id
@@ -163,7 +167,7 @@ class EditorConfig {
 		$insert[] = 'creatediv';
 
 		return implode(' | ', [
-			'code save sytemplate',
+			'save sytemplate',
 			'undo redo',
 			'cut copy paste pastetext',
 			'bold italic underline strikethrough',
@@ -173,7 +177,6 @@ class EditorConfig {
 			'link unlink anchor',
 			implode(' ', $insert),
 			'styles blocks',
-			'visualblocks',
 		]);
 	}
 

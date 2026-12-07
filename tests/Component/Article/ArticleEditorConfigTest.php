@@ -48,6 +48,8 @@ class ArticleEditorConfigTest extends TestCase {
 		$this->assertTrue($options['insert-line']);
 		// Lot 3: alignment writes Bootstrap classes, never `style`.
 		$this->assertSame(['text-start', 'text-center', 'text-end', 'text-justify'], $options['align-classes']);
+		// The toolbar wraps instead of hiding items behind a floating `…`.
+		$this->assertSame('wrap', $options['toolbar-mode']);
 		$this->assertArrayNotHasKey('image-strip-style', $options);
 		$this->assertSame('/assets/wysiwyg/templates/article/fr.json', $options['templates-json'][0]);
 		$this->assertArrayNotHasKey('templates-files', $options);
@@ -81,6 +83,9 @@ class ArticleEditorConfigTest extends TestCase {
 		$this->assertStringNotContainsString('Sycomponent', $toolbar);
 		// No component, no component button.
 		$this->assertStringNotContainsString('sycomponent', $toolbar);
+		// `hr` has no HugeRTE plugin: no dead button (and no 404 in console).
+		$this->assertStringNotContainsString(' hr', $toolbar . ' ');
+		$this->assertNotContains('hr', explode(' ', EditorConfig::PLUGINS));
 	}
 
 	public function testToolbarGetsTheComponentButtonWhenComponentsAreAllowed() {

@@ -32,7 +32,10 @@ class EditorConfig {
 	];
 
 	/** HugeRTE plugins the article toolbar needs (CDN build). */
-	public const PLUGINS = 'anchor charmap code hr image link lists media save searchreplace table visualblocks';
+	// No `hr`: HugeRTE 1.0.15 ships no such plugin (`plugins/hr` answers 404
+	// on the CDN), the button would be dead and the console would log a
+	// failed load.
+	public const PLUGINS = 'anchor charmap code image link lists media save searchreplace table visualblocks';
 
 	/**
 	 * @param int|string $id
@@ -48,11 +51,7 @@ class EditorConfig {
 	 */
 	public static function build($id, $lang, $csrf, $content, $editable, array $urls, array $assets, array $componentAllowlist = [], $uiLang = null) {
 		$extraPlugins = ['creatediv'];
-		$insertItems  = ['image', 'table', 'hr', 'charmap', 'media'];
-		if ($componentAllowlist !== []) {
-			$extraPlugins[] = 'sycomponent';
-			array_unshift($insertItems, 'sycomponent');
-		}
+		if ($componentAllowlist !== []) $extraPlugins[] = 'sycomponent';
 
 		return [
 			'element-id' => 'article-content',
@@ -90,6 +89,10 @@ class EditorConfig {
 			// "click, ArrowRight, Enter" detour.
 			'insert-line'     => true,
 			'align-classes'   => ['text-start', 'text-center', 'text-end', 'text-justify'],
+			// The article toolbar is long: `wrap` grows the sticky bar with
+			// extra rows instead of hiding the rest behind a `…` button whose
+			// drawer floated over the top of the article.
+			'toolbar-mode'    => 'wrap',
 			// Neutral template list: no editor asset root, no
 			// `window.SY_CKEDITOR_ROOT`, the JSON names its own list.
 			'templates-json'  => [
@@ -147,7 +150,7 @@ class EditorConfig {
 	 * @return string
 	 */
 	private static function toolbar($withComponents) {
-		$insert = ['image', 'table', 'hr', 'charmap', 'media'];
+		$insert = ['image', 'table', 'charmap', 'media'];
 		if ($withComponents) array_unshift($insert, 'sycomponent');
 		$insert[] = 'creatediv';
 

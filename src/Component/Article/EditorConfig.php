@@ -6,7 +6,8 @@ namespace Sy\Bootstrap\Component\Article;
  *
  * The toolbar uses HugeRTE's own item names: `code` replaces `Sourcedialog`,
  * `creatediv` is the button shipped by `sy/bootstrap-wysiwyg` (HugeRTE has no
- * `CreateDiv`), `template` reads the neutral template list. Presentation and
+ * `CreateDiv`), `sytemplate` reads the neutral template list (dialog with a
+ * preview styled by the site CSS). Presentation and
  * alignment are class-based — `image-class` and `align-classes` are applied by
  * the engine — because `HtmlSanitizer` drops every inline style on save.
  */
@@ -31,7 +32,7 @@ class EditorConfig {
 	];
 
 	/** HugeRTE plugins the article toolbar needs (CDN build). */
-	public const PLUGINS = 'anchor charmap code hr image link lists media save searchreplace table template visualblocks';
+	public const PLUGINS = 'anchor charmap code hr image link lists media save searchreplace table visualblocks';
 
 	/**
 	 * @param int|string $id
@@ -151,7 +152,7 @@ class EditorConfig {
 		$insert[] = 'creatediv';
 
 		return implode(' | ', [
-			'code save template',
+			'code save sytemplate',
 			'undo redo',
 			'cut copy paste pastetext',
 			'bold italic underline strikethrough',

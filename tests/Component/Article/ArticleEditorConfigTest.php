@@ -48,6 +48,17 @@ class ArticleEditorConfigTest extends TestCase {
 		$this->assertTrue($options['insert-line']);
 		// Lot 3: alignment writes Bootstrap classes, never `style`.
 		$this->assertSame(['text-start', 'text-center', 'text-end', 'text-justify'], $options['align-classes']);
+		// Image dialog: `img-fluid` is the base class, the entries add to it.
+		$this->assertSame([
+			['title' => 'Pleine largeur', 'class' => ''],
+			['title' => 'Arrondie', 'class' => 'rounded'],
+			['title' => 'Ombre', 'class' => 'shadow'],
+			['title' => 'Arrondie et ombre', 'class' => 'rounded shadow'],
+			['title' => 'Bordure', 'class' => 'img-thumbnail'],
+			['title' => 'Cercle', 'class' => 'rounded-circle'],
+			['title' => 'Flottante à gauche', 'class' => 'float-start'],
+			['title' => 'Flottante à droite', 'class' => 'float-end'],
+		], $options['image-classes']);
 		// The toolbar wraps instead of hiding items behind a floating `…`.
 		$this->assertSame('wrap', $options['toolbar-mode']);
 		$this->assertArrayNotHasKey('image-strip-style', $options);

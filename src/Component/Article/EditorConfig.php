@@ -83,6 +83,19 @@ class EditorConfig {
 			// Presentation and alignment: the engine writes classes, never
 			// `style`, which the sanitizer would drop on save.
 			'image-class'     => 'img-fluid',
+			// Classes offered in the image dialog, on top of `img-fluid`
+			// (always applied by the engine): the author picks one entry and
+			// the attribute becomes `<img-fluid> <entry>`, never less.
+			'image-classes'   => [
+				['title' => 'Pleine largeur', 'class' => ''],
+				['title' => 'Arrondie', 'class' => 'rounded'],
+				['title' => 'Ombre', 'class' => 'shadow'],
+				['title' => 'Arrondie et ombre', 'class' => 'rounded shadow'],
+				['title' => 'Bordure', 'class' => 'img-thumbnail'],
+				['title' => 'Cercle', 'class' => 'rounded-circle'],
+				['title' => 'Flottante à gauche', 'class' => 'float-start'],
+				['title' => 'Flottante à droite', 'class' => 'float-end'],
+			],
 			'blocks-indent'   => true,
 			// Ghost insertion block between blocks and after the last one:
 			// a trailing component can then be followed without the

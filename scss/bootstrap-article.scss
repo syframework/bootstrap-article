@@ -21,6 +21,52 @@
 	}
 }
 
+// HugeRTE toolbar (inline mode, `fixed_toolbar_container`): the bar must stay
+// under the fixed navbar while the article scrolls. Rendered by `Content.html`
+// for editors only (`EDITOR_TOOLBAR_BLOCK`), so a read-only article has no
+// band at all.
+//
+// The bar itself has no background and no border: HugeRTE draws its toolbar as
+// a white rounded pill, which reads better than a full width band over an
+// image. The bar is only the sticky anchor.
+#article-editor-toolbar {
+	// Same offset as the article buttons: under the fixed navbar.
+	top: 100px;
+	z-index: 1001;
+
+	// The bar is only an anchor: its empty area must not swallow the clicks
+	// meant for the article buttons (edit / settings / delete) that float on
+	// the right, otherwise "finish editing" needs two clicks — the first one
+	// only dismisses the toolbar.
+	pointer-events: none;
+
+	> * {
+		pointer-events: auto;
+	}
+
+	// Keep the pill clear of the article buttons.
+	padding-right: 3rem;
+
+	// Space is reserved only once the toolbar is really mounted: an empty
+	// anchor (`#article-editor-toolbar:empty`, i.e. before the first
+	// `start()` or after `stop()`) must not leave a blank band above the
+	// article. The reserved height keeps the layout still when HugeRTE hides
+	// the pill on `blur`, otherwise the article buttons move under the
+	// pointer between `mousedown` and `mouseup` and the click is lost.
+	&:not(:empty) {
+		margin-bottom: .5rem;
+		min-height: 2.75rem;
+	}
+}
+
+// Inline editing draws the browser focus ring around the whole article — a
+// black frame, visible right under the sticky toolbar. The caret and the
+// toolbar itself already show the editing state, like CKEditor did.
+#article-content:focus,
+#article-content.mce-edit-focus {
+	outline: 0;
+}
+
 #article-content img:not([class]) {
 	max-width: 100%;
 	height: auto;

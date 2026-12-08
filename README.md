@@ -17,9 +17,11 @@ which copies the plugin files where they belong and migrates its schema:
 1. `templates/` — missing files only, so a template the project has edited is never
    overwritten (here: `protected/templates/…`);
 2. `assets/` — only when the vendor copy is newer (here:
-   `assets/ckeditor/templates/article`, next to the CKEditor installation, discovered
-   through `assets.ckeditor-root`);
-3. `assets/css/app.css` — rebuilt when a plugin `.scss` file is newer than it; Gulp reads
+   `assets/wysiwyg/templates/article`: the neutral JSON template lists and their
+   images, discovered through `templates-json` and editor agnostic — see
+   `sy/bootstrap-wysiwyg` §Templates);
+3. `assets/css/app.css` — rebuilt when a plugin `.scss` file or an installed package
+   is newer than it; Gulp reads
    `protected/vendor/sy/bootstrap-*/scss/*.scss` directly, so nothing is imported into
    `app.scss`;
 4. `flyway repair` then `migrate` — on the core schema and on the plugin schema

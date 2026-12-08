@@ -1,8 +1,6 @@
 (function () {
 
 <!-- BEGIN UPDATE_BLOCK -->
-	window.SY_CKEDITOR_ROOT = {CKEDITOR_ROOT};
-
 	const elementId = '{ELEMENT_ID}';
 	const startButton = document.getElementById('btn-article-update-start');
 	const stopButton = document.getElementById('btn-article-update-stop');
@@ -26,35 +24,8 @@
 		stopButton.disabled = false;
 	}
 
-	document.addEventListener('wysiwyg:ready', function (event) {
-		if (event.detail.elementId !== elementId) return;
-
-		const editor = event.detail.editor;
-		const writer = editor.dataProcessor.writer;
-
-		['p', 'div'].forEach(function (tag) {
-			writer.setRules(tag, {
-				indent: true,
-				breakBeforeOpen: true,
-				breakAfterOpen: true,
-				breakBeforeClose: true,
-				breakAfterClose: true
-			});
-		});
-
-		editor.dataProcessor.htmlFilter.addRules({
-			elements: {
-				img: function (element) {
-					element.addClass('img-fluid');
-				}
-			}
-		});
-
-		editor.on('insertElement', function (event) {
-			if (event.data.getName() !== 'img') return;
-			event.data.addClass('img-fluid');
-		});
-	});
+	// Presentation (`image-class`, `blocks-indent`) is applied by the engine:
+	// this file no longer touches `editor.dataProcessor` (Lot 1.1).
 
 	document.addEventListener('wysiwyg:error', function (event) {
 		if (event.detail.elementId !== elementId) return;

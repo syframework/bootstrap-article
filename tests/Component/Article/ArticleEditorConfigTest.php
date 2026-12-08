@@ -52,6 +52,7 @@ class ArticleEditorConfigTest extends TestCase {
 		// Image dialog: `img-fluid` is the base class, the entries add to it.
 		$this->assertSame(Bootstrap5::IMAGE_CLASSES, $options['image-classes']);
 		$this->assertSame(Bootstrap5::ALIGN_CLASSES, $options['align-classes']);
+		$this->assertSame(Bootstrap5::SPACING, $options['spacing']);
 		$this->assertSame([
 			['title' => 'Pleine largeur', 'class' => ''],
 			['title' => 'Arrondie', 'class' => 'rounded'],
@@ -61,6 +62,8 @@ class ArticleEditorConfigTest extends TestCase {
 			['title' => 'Cercle', 'class' => 'rounded-circle'],
 			['title' => 'Flottante à gauche', 'class' => 'float-start'],
 			['title' => 'Flottante à droite', 'class' => 'float-end'],
+			['title' => 'Centrée + marge basse', 'class' => 'mx-auto mb-4'],
+			['title' => 'Petite marge basse', 'class' => 'mb-2'],
 		], $options['image-classes']);
 		// The toolbar wraps instead of hiding items behind a floating `…`.
 		$this->assertSame('wrap', $options['toolbar-mode']);
@@ -94,6 +97,8 @@ class ArticleEditorConfigTest extends TestCase {
 		$this->assertStringNotContainsString('code', $toolbar);
 		$this->assertStringNotContainsString('visualblocks', $toolbar);
 		$this->assertStringContainsString('alignleft aligncenter alignright alignjustify', $toolbar);
+		// The spacing dialog sits with the alignment classes it completes.
+		$this->assertStringContainsString('alignjustify syspacing', $toolbar);
 		$this->assertStringContainsString('creatediv', $toolbar);
 		$this->assertStringNotContainsString('Sourcedialog', $toolbar);
 		$this->assertStringNotContainsString('JustifyLeft', $toolbar);

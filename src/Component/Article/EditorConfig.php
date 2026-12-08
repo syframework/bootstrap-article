@@ -101,6 +101,9 @@ class EditorConfig {
 			// Shared with the CMS and Place editors: one definition of the
 			// Bootstrap 5 alignment classes and image classes.
 			'align-classes'   => Bootstrap5::ALIGN_CLASSES,
+			// Marges et paddings Bootstrap, offerts par le dialogue
+			// `syspacing` (le même bouton dans les trois éditeurs).
+			'spacing'         => Bootstrap5::SPACING,
 			// The article toolbar is long: `wrap` grows the sticky bar with
 			// extra rows instead of hiding the rest behind a `…` button whose
 			// drawer floated over the top of the article.
@@ -173,7 +176,7 @@ class EditorConfig {
 			'bold italic underline strikethrough',
 			'subscript superscript removeformat',
 			'numlist bullist outdent indent blockquote',
-			'alignleft aligncenter alignright alignjustify',
+			'alignleft aligncenter alignright alignjustify syspacing',
 			'link unlink anchor',
 			implode(' ', $insert),
 			'styles blocks',

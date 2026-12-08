@@ -156,10 +156,12 @@ class Content extends \Sy\Component\WebComponent {
 				'component_metadata' => Url::build('editor', 'article/metadata', ['id' => $this->id, 'lang' => $this->lang]),
 			],
 			[
-				'engine'        => EditorAssets::engine(),
-				'ckeditorJs'    => EditorAssets::js(),
-				'ckeditorRoot'  => EditorAssets::root(),
-				'plugins'       => EditorAssets::plugins(),
+				'engine'    => EditorAssets::engine(),
+				// HugeRTE (Lot 3): the engine derives `base_url` and the theme
+				// from this script, so a self-hosted copy works the same way.
+				'editorJs'  => EditorAssets::hugerte(),
+				'templates' => EditorAssets::templates(),
+				'plugins'   => EditorAssets::plugins(),
 			],
 			$componentAllowlist,
 			$uiLang
@@ -168,12 +170,15 @@ class Content extends \Sy\Component\WebComponent {
 
 		// Update
 		if ($canEdit) {
+			// Sticky slot the HugeRTE toolbar is mounted in (see EditorConfig).
+			// Only for editors: the slot reserves a constant height, which would
+			// be an empty band on a read-only article.
+			$this->setBlock('EDITOR_TOOLBAR_BLOCK');
 			$updateForm = new \Sy\Bootstrap\Component\Article\Update($this->id, $this->lang);
 			$this->setVar('UPDATE_ARTICLE_FORM', $updateForm);
 
 			$js->setVars([
-				'ELEMENT_ID'    => 'article-content',
-				'CKEDITOR_ROOT' => json_encode(EditorAssets::root()),
+				'ELEMENT_ID' => 'article-content',
 			]);
 			$js->setBlock('UPDATE_BLOCK');
 			$this->setBlock('UPDATE_BTN_BLOCK');
@@ -199,13 +204,6 @@ class Content extends \Sy\Component\WebComponent {
 
 		// Add javascript code
 		$this->addJsCode($js);
-
-		// Hide ckeditor warning message
-		$this->addCssCode('
-			.cke_notification_warning {
-				display: none;
-			}
-		');
 	}
 
 }

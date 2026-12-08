@@ -53,6 +53,12 @@ class ArticleEditorConfigTest extends TestCase {
 		$this->assertSame(Bootstrap5::IMAGE_CLASSES, $options['image-classes']);
 		$this->assertSame(Bootstrap5::ALIGN_CLASSES, $options['align-classes']);
 		$this->assertSame(Bootstrap5::SPACING, $options['spacing']);
+		$this->assertSame(Bootstrap5::LINK_CLASSES, $options['link-classes']);
+		// « Bouton » n'est plus un format (son sélecteur `a` ne s'appliquait
+		// que le curseur dans un lien) : il est dans le dialogue du lien.
+		$formats = array_column($options['config']['style_formats'], 'title');
+		$this->assertNotContains('Bouton', $formats);
+		$this->assertSame(['Chapô', 'Petit texte', 'Texte atténué', 'Mise en avant'], $formats);
 		$this->assertSame([
 			['title' => 'Pleine largeur', 'class' => ''],
 			['title' => 'Arrondie', 'class' => 'rounded'],

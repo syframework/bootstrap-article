@@ -93,6 +93,7 @@ class EditorConfig {
 			// (always applied by the engine): the author picks one entry and
 			// the attribute becomes `<img-fluid> <entry>`, never less.
 			'image-classes'   => Bootstrap5::IMAGE_CLASSES,
+			'link-classes'   => Bootstrap5::LINK_CLASSES,
 			'blocks-indent'   => true,
 			// Ghost insertion block between blocks and after the last one:
 			// a trailing component can then be followed without the
@@ -143,7 +144,6 @@ class EditorConfig {
 					['title' => 'Petit texte', 'selector' => 'p,div,span', 'classes' => 'small'],
 					['title' => 'Texte atténué', 'selector' => 'p,div,span', 'classes' => 'text-muted'],
 					['title' => 'Mise en avant', 'selector' => 'p,div', 'classes' => 'alert alert-info'],
-					['title' => 'Bouton', 'selector' => 'a', 'classes' => 'btn btn-primary'],
 				],
 				'paste_data_images' => false,
 				'browser_spellcheck' => true,

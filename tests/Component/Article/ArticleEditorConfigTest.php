@@ -7,24 +7,15 @@ use Sy\Bootstrap\Wysiwyg\Preset\Bootstrap5;
 
 class ArticleEditorConfigTest extends TestCase {
 
-	public function testAllowedContentPreset() {
-		$this->assertSame([
-			'$1' => [
-				'elements'   => ['@dtd' => true],
-				'attributes' => true,
-				'styles'     => false,
-				'classes'    => true,
-			],
-		], EditorConfig::ALLOWED_CONTENT);
+	public function testTheSchemaKeepsEverythingTheSanitizerAllows() {
+		$this->assertSame('*[*]', EditorConfig::VALID_ELEMENTS);
 	}
 
-	public function testStylesAreDisabled() {
-		$this->assertFalse(EditorConfig::ALLOWED_CONTENT['$1']['styles']);
-	}
+	public function testTheSchemaTravelsInTheHugerteConfig() {
+		$config = $this->build()['config'];
 
-	public function testSvgIsNotAllowed() {
-		$this->assertArrayNotHasKey('svg', EditorConfig::ALLOWED_CONTENT);
-		$this->assertArrayNotHasKey('path', EditorConfig::ALLOWED_CONTENT);
+		$this->assertSame('*[*]', $config['valid_elements']);
+		$this->assertArrayNotHasKey('allowedContent', $config);
 	}
 
 	public function testBuildMapsIdentityAndAssets() {
@@ -41,7 +32,9 @@ class ArticleEditorConfigTest extends TestCase {
 		$this->assertSame('/hugerte.min.js', $options['assets']['editor-js']);
 		$this->assertArrayNotHasKey('ckeditor-js', $options['assets']);
 		$this->assertArrayNotHasKey('ckeditor-root', $options['assets']);
-		$this->assertSame(EditorConfig::ALLOWED_CONTENT, $options['allowed-content']);
+		// The ACF dialect is gone with the CKEditor 4 driver: the schema is a
+		// native HugeRTE key, carried by `config`.
+		$this->assertArrayNotHasKey('allowed-content', $options);
 		// Lot 1.1: presentation is engine-side.
 		$this->assertSame('img-fluid', $options['image-class']);
 		$this->assertTrue($options['blocks-indent']);

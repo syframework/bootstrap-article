@@ -24,14 +24,15 @@ class EditorConfig {
 	 */
 	public const TOPBAR_ID = 'article-editor-toolbar';
 
-	public const ALLOWED_CONTENT = [
-		'$1' => [
-			'elements'   => ['@dtd' => true],
-			'attributes' => true,
-			'styles'     => false,
-			'classes'    => true,
-		],
-	];
+	/**
+	 * HugeRTE schema: every element and every attribute, no restriction.
+	 *
+	 * The security boundary is `HtmlSanitizer` on write, not the editor: the
+	 * editor only has to keep what the author inserted, including the
+	 * `data-sycomponent` wrappers. Inline styles are refused server-side, so
+	 * the editor never offers them (`image-strip-style`, class-based formats).
+	 */
+	public const VALID_ELEMENTS = '*[*]';
 
 	/** HugeRTE plugins the article toolbar needs (CDN build). */
 	// No `hr`: HugeRTE 1.0.15 ships no such plugin (`plugins/hr` answers 404
@@ -85,7 +86,6 @@ class EditorConfig {
 					'window' => ['width' => 400, 'height' => 400],
 				],
 			],
-			'allowed-content' => self::ALLOWED_CONTENT,
 			// Presentation and alignment: the engine writes classes, never
 			// `style`, which the sanitizer would drop on save.
 			'image-class'     => 'img-fluid',
@@ -136,6 +136,9 @@ class EditorConfig {
 				// Accents stay as typed: the save path sanitizes HTML, it does
 				// not re-encode entities.
 				'entity_encoding'  => 'raw',
+				// The editor keeps what the author inserts; `HtmlSanitizer`
+				// is the security boundary, on write.
+				'valid_elements'   => self::VALID_ELEMENTS,
 				'plugins'          => self::PLUGINS,
 				'toolbar'          => self::toolbar($componentAllowlist !== []),
 				'block_formats'    => 'Paragraphe=p;Titre 1=h1;Titre 2=h2;Titre 3=h3;Titre 4=h4;Titre 5=h5;Titre 6=h6;Bloc=div',

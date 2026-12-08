@@ -5,7 +5,7 @@ use PHPUnit\Framework\TestCase;
 use Sy\Bootstrap\Application\Editor\Article;
 
 /**
- * The article editor endpoints: browse/upload come from `CkFile`, the component
+ * The article editor endpoints: browse/upload come from `FileManager`, the component
  * preview from the shared `Render` trait (wysiwyg 1.9) and the component
  * catalogue from `Metadata` (wysiwyg 1.10).
  */
@@ -14,7 +14,7 @@ class ArticleTest extends TestCase {
 	public function testUsesTheSharedEditorTraits() {
 		$reflection = new \ReflectionClass(Article::class);
 
-		$this->assertContains('Sy\Bootstrap\Application\Editor\CkFile', $reflection->getTraitNames());
+		$this->assertContains('Sy\Bootstrap\Application\Editor\FileManager', $reflection->getTraitNames());
 		$this->assertContains('Sy\Bootstrap\Application\Editor\Render', $reflection->getTraitNames());
 		$this->assertContains('Sy\Bootstrap\Application\Editor\Metadata', $reflection->getTraitNames());
 	}

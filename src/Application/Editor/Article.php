@@ -5,7 +5,7 @@ use Sy\Bootstrap\Lib\Image;
 
 class Article extends \Sy\Bootstrap\Component\Api {
 
-	use CkFile;
+	use FileManager;
 	use Render;
 	use Metadata;
 

@@ -132,7 +132,7 @@ class Content extends \Sy\Component\WebComponent {
 
 		$canEdit = $user->hasPermission('article-update') or (int) $user->id === (int) $article['user_id'];
 
-		// The CKEditor UI follows the connected user preference; anonymous
+		// The editor UI follows the connected user preference; anonymous
 		// visitors fall back to the display language (URL, then browser).
 		$uiLang = $service->lang->getLang();
 		if ($user->isConnected() and $service->lang->isAvailable($user->language)) {

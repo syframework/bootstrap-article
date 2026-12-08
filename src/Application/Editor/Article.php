@@ -55,7 +55,7 @@ class Article extends \Sy\Bootstrap\Component\Api {
 	}
 
 	/**
-	 * CKEditor Upload
+	 * Editor upload
 	 */
 	public function uploadAction() {
 		$result = $this->processUpload();

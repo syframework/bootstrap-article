@@ -109,8 +109,8 @@ class EditorConfig {
 			// extra rows instead of hiding the rest behind a `…` button whose
 			// drawer floated over the top of the article.
 			'toolbar-mode'    => 'wrap',
-			// Neutral template list: no editor asset root, no
-			// `window.SY_CKEDITOR_ROOT`, the JSON names its own list.
+			// Neutral template list: no editor asset root to inject,
+			// the JSON names its own list.
 			'templates-json'  => [
 				$assets['templates'] . '/article/' . $lang . '.json',
 			],

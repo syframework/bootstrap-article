@@ -61,7 +61,7 @@
 
 // Inline editing draws the browser focus ring around the whole article — a
 // black frame, visible right under the sticky toolbar. The caret and the
-// toolbar itself already show the editing state, like CKEditor did.
+// toolbar itself already show the editing state.
 #article-content:focus,
 #article-content.mce-edit-focus {
 	outline: 0;

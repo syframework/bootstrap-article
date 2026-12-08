@@ -7,7 +7,7 @@
 		"ext-json": "*",
 		"sy/webcomponent": "^2",
 		"sy/bootstrap": "^2.0 || ^3.0",
-		"sy/bootstrap-wysiwyg": "^1.16"
+		"sy/bootstrap-wysiwyg": "^2.0"
 	},
 	"license": "MIT",
 	"authors": [

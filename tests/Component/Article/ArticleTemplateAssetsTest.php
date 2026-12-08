@@ -48,8 +48,9 @@ class ArticleTemplateAssetsTest extends TestCase {
 			// The engine registers the list under this name and sets
 			// `config.templates` from it.
 			$this->assertSame('bootstrap-article', $list['name']);
-			// Relative to the JSON file, resolved by the engine.
-			$this->assertSame('img/', $list['imagesPath']);
+			// No `imagesPath`: the editor shows no screenshot for a template,
+			// so the neutral list carries title, description and content only.
+			$this->assertArrayNotHasKey('imagesPath', $list);
 		}
 	}
 
@@ -66,8 +67,9 @@ class ArticleTemplateAssetsTest extends TestCase {
 				// `html` is the CKEditor name: the neutral format is `content`.
 				$this->assertArrayNotHasKey('html', $template);
 
-				$this->assertArrayHasKey('image', $template);
-				$this->assertFileExists(self::ROOT . '/' . $list['imagesPath'] . $template['image']);
+				// The screenshot was CKEditor-only: the editor draws the
+				// preview from `content`, and the GIFs are gone.
+				$this->assertArrayNotHasKey('image', $template);
 			}
 		}
 	}
@@ -76,14 +78,21 @@ class ArticleTemplateAssetsTest extends TestCase {
 		$fr = $this->list('fr');
 		$en = $this->list('en');
 
+		// The two lists are translations of one another: same templates, in the
+		// same order, with the same keys. The strings themselves differ.
+		$this->assertCount(count($fr['templates']), $en['templates']);
 		$this->assertSame(
-			array_column($fr['templates'], 'image'),
-			array_column($en['templates'], 'image')
+			array_map('array_keys', $fr['templates']),
+			array_map('array_keys', $en['templates'])
 		);
 	}
 
 	public function testTheLegacyCkeditorTemplateScriptsAreGone() {
 		$this->assertDirectoryDoesNotExist(__DIR__ . '/../../../assets/ckeditor');
+	}
+
+	public function testNoTemplateScreenshotIsShipped() {
+		$this->assertDirectoryDoesNotExist(self::ROOT . '/img');
 	}
 
 }

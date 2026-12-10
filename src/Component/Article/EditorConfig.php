@@ -54,6 +54,7 @@ class EditorConfig {
 	 * @param array      $assets             engine, editorJs, templates, plugins
 	 * @param array      $componentAllowlist Components the project authorizes
 	 * @param string|null $uiLang            Editor UI language (defaults to the article language)
+	 * @param string|null $theme             UI theme of the editor chrome: light, dark or auto; null keeps the engine default
 	 * @return array
 	 */
 	public static function build($id, $lang, $csrf, $content, $editable, array $urls, array $assets, array $componentAllowlist = [], $uiLang = null, $theme = null) {

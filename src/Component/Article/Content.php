@@ -164,7 +164,10 @@ class Content extends \Sy\Component\WebComponent {
 				'plugins'   => EditorAssets::plugins(),
 			],
 			$componentAllowlist,
-			$uiLang
+			$uiLang,
+			// Same cookie as `<html data-bs-theme>`: the editor is built with
+			// the theme the page is painted on, so its chrome never flashes.
+			\Sy\Bootstrap\Lib\Theme::current()
 		);
 		$this->setComponent('WYSIWYG_EDITOR', new Editor($editorOptions));
 

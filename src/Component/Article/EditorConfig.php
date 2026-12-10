@@ -56,7 +56,7 @@ class EditorConfig {
 	 * @param string|null $uiLang            Editor UI language (defaults to the article language)
 	 * @return array
 	 */
-	public static function build($id, $lang, $csrf, $content, $editable, array $urls, array $assets, array $componentAllowlist = [], $uiLang = null) {
+	public static function build($id, $lang, $csrf, $content, $editable, array $urls, array $assets, array $componentAllowlist = [], $uiLang = null, $theme = null) {
 		$extraPlugins = ['creatediv'];
 		if ($componentAllowlist !== []) $extraPlugins[] = 'sycomponent';
 
@@ -153,6 +153,9 @@ class EditorConfig {
 			],
 			'autosave'     => ['interval' => 60000, 'on-blur' => true, 'on-dialog-close' => true],
 			'guard-unload' => true,
+			// UI theme of the editor chrome, resolved by the project from its
+			// own cookie: HugeRTE reads `skin` once, at init.
+			'theme'        => $theme,
 			'assets'       => [
 				'engine'    => $assets['engine'],
 				'editor-js' => $assets['editorJs'],

@@ -150,7 +150,15 @@ class ArticleEditorConfigTest extends TestCase {
 		$this->assertSame('/assets/wysiwyg/templates/article/en.json', $options['templates-json'][0]);
 	}
 
-	private function build(array $allowlist = [], array $assets = [], $uiLang = null, $lang = 'fr') {
+	public function testTheThemeIsForwardedWhenTheProjectNamesOne() {
+		// HugeRTE reads `skin` once, at init: the article editor chrome follows
+		// the theme the page is painted on, `auto` resolved by the browser.
+		$this->assertNull($this->build()['theme']);
+		$this->assertSame('dark', $this->build(theme: 'dark')['theme']);
+		$this->assertSame('auto', $this->build(theme: 'auto')['theme']);
+	}
+
+	private function build(array $allowlist = [], array $assets = [], $uiLang = null, $lang = 'fr', $theme = null) {
 		return EditorConfig::build(
 			42,
 			$lang,
@@ -174,7 +182,8 @@ class ArticleEditorConfigTest extends TestCase {
 				'plugins'   => '/assets/js/plugins',
 			],
 			$allowlist,
-			$uiLang
+			$uiLang,
+			$theme ?? null
 		);
 	}
 

@@ -6,8 +6,8 @@
 		"php": ">=8.1",
 		"ext-json": "*",
 		"sy/webcomponent": "^2",
-		"sy/bootstrap": "^2.0 || ^3.0",
-		"sy/bootstrap-wysiwyg": "^3.0"
+		"sy/bootstrap": "^3.5",
+		"sy/bootstrap-wysiwyg": "^3.6"
 	},
 	"license": "MIT",
 	"authors": [
